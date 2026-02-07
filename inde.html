@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vijay Painting and Works - Nagpur</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.7;
+      color: #1f2937;
+      background: #f8fafc;
+    }
+
+    .floating-contact {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 999;
+      background: rgba(30, 58, 138, 0.95);
+      color: white;
+      padding: 12px 22px;
+      border-radius: 50px;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .floating-contact a {
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: white;
+      text-align: center;
+      padding: 120px 20px 90px;
+    }
+
+    header h1 {
+      font-size: 3.6rem;
+      font-weight: 900;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    header .subtitle {
+      font-size: 1.6rem;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.7rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 70px 0 50px;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      width: 100px;
+      height: 5px;
+      background: #f97316;
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 3px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      margin-bottom: 80px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 35px 25px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.09);
+      transition: all 0.35s ease;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 55px rgba(0,0,0,0.16);
+    }
+
+    .card i { font-size: 3.2rem; color: #f97316; margin-bottom: 22px; }
+    .card h3 { font-size: 1.45rem; margin: 14px 0 10px; color: #0f172a; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 28px;
+      margin-bottom: 60px;
+    }
+
+    .gallery-item {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover { transform: scale(1.03); }
+
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+    }
+
+    .gallery-label {
+      padding: 16px;
+      text-align: center;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 1.1rem;
+    }
+
+    .contact-big {
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+      color: white;
+      text-align: center;
+      padding: 110px 20px;
+      border-radius: 24px;
+      margin: 80px 0;
+      box-shadow: 0 20px 60px rgba(30,64,175,0.35);
+    }
+
+    .btn-big {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      padding: 22px 55px;
+      border-radius: 60px;
+      text-decoration: none;
+      margin: 25px 18px;
+      transition: all 0.3s;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .btn-call { background: white; color: #1e40af; }
+    .btn-call:hover { background: #f0f9ff; transform: translateY(-5px); }
+
+    .btn-whatsapp { background: #25D366; color: white; }
+    .btn-whatsapp:hover { background: #22c55e; transform: translateY(-5px); }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 60px 20px;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 2.8rem; }
+      header .subtitle { font-size: 1.35rem; }
+      .btn-big { font-size: 1.25rem; padding: 18px 45px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Contact Bar -->
+  <div class="floating-contact">
+    <a href="tel:+917620278954"><i class="fas fa-phone-volume"></i> 7620278954</a>
+    <a href="https://wa.me/917620278954?text=हैलो%20Vijay%20Painting%20and%20Works%2C%20मुझे%20घर%20की%20पेंटिंग%20करवानी%20है।%20कृपया%20डिटेल%20बताएं।"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  </div>
+
+  <header>
+    <div class="container">
+      <h1>Vijay Painting and Works</h1>
+      <div class="subtitle">नागपुर में प्रोफेशनल पेंटिंग • इंटीरियर • एक्सटीरियर • वॉटरप्रूफिंग</div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <h2>हमारी सेवाएँ</h2>
+    <div class="services">
+      <div class="card">
+        <i class="fas fa-paint-roller"></i>
+        <h3>इंटीरियर पेंटिंग</h3>
+        <p>घर के अंदरूनी हिस्से – स्मूद और प्रीमियम फिनिश</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-home"></i>
+        <h3>एक्सटीरियर पेंटिंग</h3>
+        <p>बाहर की दीवारें – वेदरकोट, टेक्सचर, लंबी गारंटी</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-cloud-showers-heavy"></i>
+        <h3>वॉटरप्रूफिंग</h3>
+        <p>टेरेस, छत, बाथरूम – पानी का रिसाव 100% बंद</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-brush"></i>
+        <h3>टेक्सचर & डिज़ाइन</h3>
+        <p>वॉल टेक्सचर, POP फॉल्स सीलिंग, 3D वॉल</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-door-closed"></i>
+        <h3>वुड पॉलिश & ग्रिल</h3>
+        <p>दरवाजे, अलमारी, ग्रिल – नया जैसा लुक</p>
+      </div>
+    </div>
+
+    <h2>हमारा कुछ असली काम (Before - After)</h2>
+    <div class="gallery">
+
+      <div class="gallery-item">
+        <img src="https://libertypainting.net/wp-content/uploads/2024/02/before-after-interior-painting-2c.jpg" alt="Interior Before After">
+        <div class="gallery-label">इंटीरियर - पहले और बाद में</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://i.ytimg.com/vi/fozCa77nkow/maxresdefault.jpg" alt="Room Painting Before After">
+        <div class="gallery-label">रूम पेंटिंग ट्रांसफॉर्मेशन</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://thebrainandthebrawn.com/wp-content/uploads/2020/07/House-Painting-Exterior-Before-After.jpg" alt="Exterior Before After">
+        <div class="gallery-label">एक्सटीरियर - पहले और बाद में</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://res.cloudinary.com/brickandbatten/images/c_scale,w_464,h_244,dpr_2/f_auto,q_auto/v1690304637/wordpress_assets/Actual-Before-After-Template-Social-Share-1200x630-12_84796d643f/Actual-Before-After-Template-Social-Share-1200x630-12_84796d643f.png?_i=AA" alt="Brick House Painting Before After">
+        <div class="gallery-label">घर की बाहरी पेंटिंग ट्रांसफॉर्मेशन</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://nipponpaint.co.in/wp-content/uploads/2024/09/wall-texture-painting-1024x683.jpg" alt="Wall Texture Painting">
+        <div class="gallery-label">वॉल टेक्सचर डिज़ाइन</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://paintingdrive.com/blog/wp-content/uploads/2024/06/Picsart_24-10-08_15-51-52-211-scaled.webp" alt="Texture Work in Progress">
+        <div class="gallery-label">टेक्सचर वर्क इन प्रोग्रेस</div>
+      </div>
+
+    </div>
+
+    <div class="contact-big">
+      <h2>फ्री साइट विजिट + सही कोटेशन आज ही लें</h2>
+      <p style="font-size:1.5rem; margin: 30px 0 50px; opacity: 0.95;">
+        समय पर काम • बेहतरीन क्वालिटी • 100% संतुष्टि
+      </p>
+
+      <a href="tel:+917620278954" class="btn-big btn-call">
+        <i class="fas fa-phone-volume"></i> 7620278954 पर कॉल करें
+      </a>
+      
+      <a href="https://wa.me/917620278954?text=हैलो%20Vijay%20Painting%20and%20Works%2C%20मुझे%20घर%20की%20पेंटिंग%20करवानी%20है।%20कृपया%20डिटेल%20बताएं।" 
+         class="btn-big btn-whatsapp">
+        <i class="fab fa-whatsapp fa-lg"></i> WhatsApp पर बात करें
+      </a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Vijay Painting and Works © 2026</p>
+    <p>नागपुर और आसपास • प्रोफेशनल पेंटिंग सर्विस</p>
+  </footer>
+
+</body>
+</html>
